@@ -15,4 +15,7 @@ Open `index.html` and edit directly. Sections: Home, Work, Services, Packages, I
 
 ### Known TODOs
 - **Showreel video** — set `SHOWREEL_YT` (near the bottom of `index.html`) to the YouTube video ID. Empty = "Showreel coming soon".
-- **Social share image** — add an `og-image.png` (1200×630) to the repo root for link previews.
+- **Social share image** — add an approved `og-image.png` (1200×630), then restore the Open Graph/Twitter image metadata.
+
+## Verification
+Run `python3 scripts/check_site.py` after editing. It checks HTML ids, local references, reduced-motion support, bilingual document defaults, and known unsupported proof.

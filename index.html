@@ -9,9 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Flavor — An ad taste that lasts forever">
 <meta property="og:description" content="وكالة إعلانات إبداعية. إحنا بنضيف النكهة اللي براندك محتاجها.">
-<meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F63049'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +34,7 @@ img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .logo-img{height:38px;width:auto}
+.brand{display:inline-flex;align-items:center;min-height:44px}
 /* lang visibility */
 [data-ar],[data-en]{display:none}
 html[lang="ar"] span[data-ar],html[lang="ar"] em[data-ar]{display:inline}
@@ -82,7 +81,7 @@ html[lang="ar"] .nav-links a{font-family:var(--font-ar);text-transform:none;font
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px -8px var(--accent)}
 .btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.25);box-shadow:none}
 .btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.burger{display:none;flex:0 0 44px;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
 .burger span{width:26px;height:3px;background:#fff;border-radius:2px;transition:.3s}
 
 /* HERO */
@@ -279,7 +278,7 @@ html[lang="ar"] .plan h4{font-family:var(--font-ar);font-weight:900}
 .plan li::before{content:"🌶️";flex:0 0 auto}
 .plan .btn{width:100%}
 
-/* TESTIMONIALS */
+/* WORKING PRINCIPLES */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
 .quote{background:var(--navy-2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:32px;transition:var(--t)}
 .quote:hover{transform:translateY(-8px)}
@@ -404,7 +403,7 @@ html[lang="en"] .foot-col a:hover{--fx:4px}
 .mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(17,31,53,.98);backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow-y:auto;padding:80px 0}
 .mobile-menu a{font-family:var(--font-disp);font-size:28px;text-transform:uppercase}
 html[lang="ar"] .mobile-menu a{font-family:var(--font-ar)}
-.mobile-menu .close{position:absolute;top:24px;inset-inline-end:24px;font-size:40px;background:none;border:none;color:#fff;cursor:pointer}
+.mobile-menu .close{position:absolute;top:24px;inset-inline-end:24px;width:44px;height:44px;font-size:40px;line-height:1;background:none;border:none;color:#fff;cursor:pointer}
 
 /* WHATSAPP */
 #wa{position:fixed;bottom:26px;inset-inline-start:26px;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:120;box-shadow:0 10px 28px -6px rgba(37,211,102,.65);transition:var(--t);animation:wabob 3s ease-in-out infinite}
@@ -529,16 +528,16 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
       <a href="#contact" data-spy="contact"><span data-ar>تواصل</span><span data-en>Contact</span></a>
     </nav>
     <div class="nav-right">
-      <button class="lang-btn" id="langBtn"><span data-ar>EN</span><span data-en>ع</span></button>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language"><span data-ar>EN</span><span data-en>ع</span></button>
       <a href="#contact" class="btn mag" style="padding:10px 20px"><span data-ar>ابدأ مشروعك</span><span data-en>Start a Project</span></a>
-      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <button class="close" id="closeMenu">&times;</button>
+  <button class="close" id="closeMenu" aria-label="Close menu">&times;</button>
   <a href="#about" class="mlink"><span data-ar>الفكرة</span><span data-en>Idea</span></a>
   <a href="#services" class="mlink"><span data-ar>الخدمات</span><span data-en>Services</span></a>
   <a href="#work" class="mlink"><span data-ar>أعمالنا</span><span data-en>Work</span></a>
@@ -565,7 +564,7 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
     </p>
     <div class="hero-cta">
       <a href="#contact" class="btn mag"><span data-ar>خلّينا نبدأ 🚀</span><span data-en>Let's cook 🚀</span></a>
-      <a href="#work" class="btn ghost mag"><span data-ar>شوف أعمالنا</span><span data-en>Taste our work</span></a>
+      <a href="#services" class="btn ghost mag"><span data-ar>شوف خدماتنا</span><span data-en>Explore capabilities</span></a>
     </div>
   </div>
   <div class="scroll-hint"><span data-ar>انزل تحت ↓</span><span data-en>Scroll ↓</span></div>
@@ -578,7 +577,7 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
 <!-- TRUSTED -->
 <section class="trusted">
   <div class="wrap">
-    <div class="lab"><span data-ar>براندات بتثق في نكهتنا</span><span data-en>Brands that trust our flavor</span></div>
+    <div class="lab"><span data-ar>مكونات بنجمعها في خلطة واحدة</span><span data-en>Capabilities in one connected mix</span></div>
     <div class="logos"><div class="lt" id="logoTrack"></div></div>
   </div>
 </section>
@@ -688,10 +687,10 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><div class="num" data-count="250">0</div><div class="lbl"><span data-ar>مشروع</span><span data-en>Projects</span></div></div>
-      <div class="stat"><div class="num" data-count="120">0</div><div class="lbl"><span data-ar>عميل سعيد</span><span data-en>Happy clients</span></div></div>
-      <div class="stat"><div class="num" data-count="40" data-suffix="M+">0</div><div class="lbl"><span data-ar>مشاهدة</span><span data-en>Views</span></div></div>
-      <div class="stat"><div class="num" data-count="8" data-suffix="+">0</div><div class="lbl"><span data-ar>سنين خبرة</span><span data-en>Years</span></div></div>
+      <div class="stat"><div class="num">AR/EN</div><div class="lbl"><span data-ar>تفكير ثنائي اللغة</span><span data-en>Bilingual thinking</span></div></div>
+      <div class="stat"><div class="num">IDEA</div><div class="lbl"><span data-ar>استراتيجية ومفهوم</span><span data-en>Strategy &amp; concept</span></div></div>
+      <div class="stat"><div class="num">MAKE</div><div class="lbl"><span data-ar>تصميم وإنتاج</span><span data-en>Design &amp; production</span></div></div>
+      <div class="stat"><div class="num">LEARN</div><div class="lbl"><span data-ar>قياس وتحسين</span><span data-en>Measure &amp; refine</span></div></div>
     </div>
   </div>
 </section>
@@ -723,7 +722,7 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
       <span class="reel-emoji" style="position:absolute;font-size:160px;opacity:.06;inset-inline-start:6%;top:10%">🎬</span>
       <span class="reel-emoji" style="position:absolute;font-size:120px;opacity:.06;inset-inline-end:8%;bottom:10%">🍿</span>
       <div>
-        <button class="play mag" id="playReel">▶</button>
+        <button class="play mag" id="playReel" aria-label="Play showreel">▶</button>
         <div class="rtag" style="margin-top:18px"><span data-ar>ريل 2026</span><span data-en>Reel 2026</span></div>
         <h3>An ad taste that lasts forever</h3>
       </div>
@@ -735,12 +734,12 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
 <section class="sec" id="work">
   <div class="wrap">
     <div class="reveal center">
-      <div class="sec-tag"><span data-ar>أعمالنا</span><span data-en>Portfolio</span></div>
-      <h2 class="sec-title disp"><span data-ar>شغل ليه طعم</span><span data-en>Work with flavor</span></h2>
+      <div class="sec-tag"><span data-ar>أشكال الشغل</span><span data-en>Creative formats</span></div>
+      <h2 class="sec-title disp"><span data-ar>حاجات نقدر نطبخها</span><span data-en>What we can make</span></h2>
     </div>
     <div class="poster reveal">
       <div class="side">
-        <div class="sec-tag"><span data-ar>حملة مميزة</span><span data-en>Featured campaign</span></div>
+        <div class="sec-tag"><span data-ar>اتجاه إبداعي</span><span data-en>Creative direction</span></div>
         <h3 class="disp" style="font-size:clamp(28px,4vw,46px)"><span data-ar>قصص بتتعمل بإتقان</span><span data-en>Stories crafted right</span></h3>
         <p style="color:var(--muted);margin-top:12px"><span data-ar>بنحوّل البراندات لحكايات الناس بتتكلم عنها وبتفتكرها.</span><span data-en>We turn brands into stories people talk about and remember.</span></p>
       </div>
@@ -761,25 +760,25 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
   </div>
 </section>
 
-<!-- CASE STUDY -->
+<!-- CAMPAIGN BLUEPRINT -->
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="reveal center">
-      <div class="sec-tag"><span data-ar>قصة نجاح</span><span data-en>Case study</span></div>
-      <h2 class="sec-title disp"><span data-ar>نتايج ليها <span class="hl">طعم</span></span><span data-en>Results with <span class="hl">flavor</span></span></h2>
+      <div class="sec-tag"><span data-ar>شكل التعاون</span><span data-en>Campaign blueprint</span></div>
+      <h2 class="sec-title disp"><span data-ar>من الهدف إلى <span class="hl">التعلّم</span></span><span data-en>From objective to <span class="hl">learning</span></span></h2>
     </div>
     <div class="case reveal">
       <div class="case-left">
-        <span class="case-badge">🍔 <span data-ar>براند مطاعم</span><span data-en>F&amp;B brand</span></span>
-        <h3><span data-ar>من براند مغمور لترند</span><span data-en>From unknown to trending</span></h3>
-        <p><span data-ar>براند مطاعم جديد كان عايز يكسر السوق. عملناله هوية كاملة، حملة سوشيال جريئة، وإعلانات أداء — والنتيجة كانت طعم محدش نساه.</span><span data-en>A new F&amp;B brand wanted to break into a crowded market. We built a full identity, a bold social campaign, and performance ads — the result was a taste no one forgot.</span></p>
-        <a class="btn ghost mag" href="#contact"><span data-ar>عايز نتيجة زي دي؟</span><span data-en>Want results like this?</span></a>
+        <span class="case-badge">🍽️ <span data-ar>وصفة حملة</span><span data-en>Campaign recipe</span></span>
+        <h3><span data-ar>فكرة واحدة، تنفيذ متصل</span><span data-en>One idea, connected execution</span></h3>
+        <p><span data-ar>نبدأ بهدف وجمهور واضحين، ثم نبني الفكرة والهوية والمحتوى وخطة التوزيع في مسار واحد قابل للقياس.</span><span data-en>We start with a clear objective and audience, then connect the idea, identity, content, and distribution plan in one measurable route.</span></p>
+        <a class="btn ghost mag" href="#contact"><span data-ar>احكيلنا عن هدفك</span><span data-en>Tell us your objective</span></a>
       </div>
       <div class="case-metrics">
-        <div class="cm"><div class="num" data-count="180" data-suffix="%+">0</div><div class="cl"><span data-ar>زيادة المبيعات</span><span data-en>Sales growth</span></div></div>
-        <div class="cm"><div class="num" data-count="3" data-suffix="M+">0</div><div class="cl"><span data-ar>وصول الحملة</span><span data-en>Campaign reach</span></div></div>
-        <div class="cm"><div class="num" data-count="65" data-suffix="K+">0</div><div class="cl"><span data-ar>متابع جديد</span><span data-en>New followers</span></div></div>
-        <div class="cm"><div class="num" data-count="12" data-suffix="x">0</div><div class="cl"><span data-ar>عائد إعلاني</span><span data-en>ROAS</span></div></div>
+        <div class="cm"><div class="num">01</div><div class="cl"><span data-ar>هدف وجمهور</span><span data-en>Objective &amp; audience</span></div></div>
+        <div class="cm"><div class="num">02</div><div class="cl"><span data-ar>فكرة وهوية</span><span data-en>Idea &amp; identity</span></div></div>
+        <div class="cm"><div class="num">03</div><div class="cl"><span data-ar>محتوى وتوزيع</span><span data-en>Content &amp; distribution</span></div></div>
+        <div class="cm"><div class="num">04</div><div class="cl"><span data-ar>قياس وتعلّم</span><span data-en>Measure &amp; learn</span></div></div>
       </div>
     </div>
   </div>
@@ -888,17 +887,17 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- WORKING PRINCIPLES -->
 <section class="sec">
   <div class="wrap">
     <div class="reveal center">
-      <div class="sec-tag"><span data-ar>آراء العملاء</span><span data-en>Testimonials</span></div>
-      <h2 class="sec-title disp"><span data-ar>عملاؤنا بيقولوا إيه</span><span data-en>What clients say</span></h2>
+      <div class="sec-tag"><span data-ar>مبادئ الشغل</span><span data-en>Working principles</span></div>
+      <h2 class="sec-title disp"><span data-ar>إيه اللي تتوقعه مننا</span><span data-en>What to expect from us</span></h2>
     </div>
     <div class="quotes">
-      <div class="quote reveal"><div class="stars">★★★★★</div><p><span data-ar>"Flavor غيّروا البراند بتاعنا بالكامل. الحملة جابت ضعف المبيعات في 3 شهور!"</span><span data-en>"Flavor transformed our brand. The campaign doubled sales in just 3 months!"</span></p><div class="who"><div class="avatar">M</div><div><div class="name"><span data-ar>محمد عادل</span><span data-en>Mohamed Adel</span></div><div class="role"><span data-ar>مؤسس، متجر إلكتروني</span><span data-en>Founder, E-commerce</span></div></div></div></div>
-      <div class="quote reveal" data-d="1"><div class="stars">★★★★★</div><p><span data-ar>"فريق محترف وسريع. فهموا الفكرة من أول اجتماع وطلّعوا شغل أحلى من اللي تخيّلناه."</span><span data-en>"Professional and fast. They got the vision day one and over-delivered."</span></p><div class="who"><div class="avatar">S</div><div><div class="name"><span data-ar>سارة منصور</span><span data-en>Sara Mansour</span></div><div class="role"><span data-ar>مديرة تسويق</span><span data-en>Marketing Manager</span></div></div></div></div>
-      <div class="quote reveal" data-d="2"><div class="stars">★★★★★</div><p><span data-ar>"أحسن قرار اتخذناه. إبداع حقيقي ونتايج واضحة على الأرض."</span><span data-en>"Best decision we made. Real creativity with measurable results."</span></p><div class="who"><div class="avatar">A</div><div><div class="name"><span data-ar>أحمد فؤاد</span><span data-en>Ahmed Fouad</span></div><div class="role"><span data-ar>صاحب سلسلة مطاعم</span><span data-en>Restaurant Owner</span></div></div></div></div>
+      <div class="quote reveal"><p><span data-ar>نبدأ بالهدف والجمهور قبل ما نفتح ملف التصميم.</span><span data-en>We align on the objective and audience before opening the design file.</span></p><div class="who"><div class="avatar">01</div><div><div class="name"><span data-ar>وضوح قبل التنفيذ</span><span data-en>Clarity before craft</span></div></div></div></div>
+      <div class="quote reveal" data-d="1"><p><span data-ar>الفكرة والنسخة العربية والإنجليزية والتوزيع بيتبنوا كمنظومة واحدة.</span><span data-en>The idea, Arabic and English copy, and distribution are built as one system.</span></p><div class="who"><div class="avatar">02</div><div><div class="name"><span data-ar>مسار متصل</span><span data-en>Connected execution</span></div></div></div></div>
+      <div class="quote reveal" data-d="2"><p><span data-ar>نتفق من البداية على اللي هنقيسه، ونستخدم النتائج لتحسين الجولة التالية.</span><span data-en>We agree on what to measure, then use the evidence to improve the next round.</span></p><div class="who"><div class="avatar">03</div><div><div class="name"><span data-ar>تعلّم قابل للقياس</span><span data-en>Measurable learning</span></div></div></div></div>
     </div>
   </div>
 </section>
@@ -1136,7 +1135,7 @@ function buildMarquees(){
 }
 buildMarquees();
 (function(){
-  const brands=['NOVA','ZEST','PULSE','URBAN','BLOOM','VOLT','MANGO','CRISP','ORBIT','SAVOR'];
+  const brands=['STRATEGY','IDENTITY','CONTENT','PRODUCTION','MEDIA','PERFORMANCE'];
   let h='';for(let r=0;r<2;r++)brands.forEach(b=>h+=`<span>${b}</span>`);
   document.getElementById('logoTrack').innerHTML=h;
 })();
