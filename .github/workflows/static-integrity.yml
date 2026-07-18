@@ -1,0 +1,50 @@
+name: Static integrity
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "scripts/check_static.py"
+      - ".github/workflows/static-integrity.yml"
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "index.html"
+      - "scripts/check_static.py"
+      - ".github/workflows/static-integrity.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: static-integrity-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run static integrity gate
+        run: python3 scripts/check_static.py
+
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY' > /tmp/flavor-inline.js
+          import pathlib
+          import re
+
+          source = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", source, re.DOTALL | re.IGNORECASE)
+          print("\n".join(scripts))
+          PY
+          node --check /tmp/flavor-inline.js
