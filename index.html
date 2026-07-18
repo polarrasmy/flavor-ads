@@ -26,9 +26,9 @@
   --t:.45s cubic-bezier(.2,.8,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
 :focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
-body{background:var(--navy);color:var(--white);font-family:var(--font-ar);overflow-x:hidden;line-height:1.6}
+body{background:var(--navy);color:var(--white);font-family:var(--font-ar);overflow-x:clip;line-height:1.6}
 html[lang="en"] body{font-family:var(--font-en)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -75,7 +75,7 @@ html[lang="ar"] .nav-links a{font-family:var(--font-ar);text-transform:none;font
 .nav-links a::after{content:"";position:absolute;bottom:-6px;inset-inline-start:0;width:0;height:2px;background:var(--accent);transition:.25s}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
 .nav-right{display:flex;align-items:center;gap:12px}
-.lang-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:30px;padding:8px 15px;font-weight:700;cursor:pointer;font-size:14px;transition:.2s;font-family:inherit}
+.lang-btn{min-width:44px;min-height:44px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:30px;padding:8px 15px;font-weight:700;cursor:pointer;font-size:14px;transition:.2s;font-family:inherit}
 .lang-btn:hover{background:rgba(255,255,255,.18)}
 .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--accent);color:#fff;border:none;cursor:pointer;padding:12px 24px;border-radius:30px;font-weight:700;font-size:15px;font-family:inherit;transition:var(--t);box-shadow:0 10px 26px -8px var(--accent)}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px -8px var(--accent)}
@@ -85,7 +85,7 @@ html[lang="ar"] .nav-links a{font-family:var(--font-ar);text-transform:none;font
 .burger span{width:26px;height:3px;background:#fff;border-radius:2px;transition:.3s}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 90px;overflow:hidden}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 90px;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;z-index:0;animation:float 16s ease-in-out infinite}
 .blob.b1{width:520px;height:520px;background:var(--accent);top:-140px;inset-inline-start:-120px}
 .blob.b2{width:460px;height:460px;background:#2b3f66;bottom:-160px;inset-inline-end:-100px;animation-delay:-5s}
@@ -399,8 +399,10 @@ html[lang="en"] .foot-col a:hover{--fx:4px}
 @media(max-width:560px){
   .cards,.steps,.work,.quotes,.tastes,.stats,.why,.menu,.posts{grid-template-columns:1fr}
   .logo-hero{height:58px}.sec{padding:64px 0}.food,.picker,.mood{padding:40px 22px}
+  .nav-cta{display:none}
+  .marquee{transform:rotate(-1.6deg)}.marquee.alt{transform:rotate(1.6deg)}
 }
-.mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(17,31,53,.98);backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow-y:auto;padding:80px 0}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:200;background:rgba(17,31,53,.98);backdrop-filter:blur(10px);flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow-y:auto;padding:80px 0}
 .mobile-menu a{font-family:var(--font-disp);font-size:28px;text-transform:uppercase}
 html[lang="ar"] .mobile-menu a{font-family:var(--font-ar)}
 .mobile-menu .close{position:absolute;top:24px;inset-inline-end:24px;width:44px;height:44px;font-size:40px;line-height:1;background:none;border:none;color:#fff;cursor:pointer}
@@ -529,7 +531,7 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
     </nav>
     <div class="nav-right">
       <button class="lang-btn" id="langBtn" aria-label="Switch language"><span data-ar>EN</span><span data-en>ع</span></button>
-      <a href="#contact" class="btn mag" style="padding:10px 20px"><span data-ar>ابدأ مشروعك</span><span data-en>Start a Project</span></a>
+      <a href="#contact" class="btn mag nav-cta" style="padding:10px 20px"><span data-ar>ابدأ مشروعك</span><span data-en>Start a Project</span></a>
       <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -997,8 +999,8 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
       <span class="fl" style="top:14px;inset-inline-start:24px">🌶️</span>
       <span class="fl" style="bottom:14px;inset-inline-end:30px">🍩</span>
       <h2 class="disp"><span data-ar>إحنا بنضيف النكهة<br>اللي براندك محتاجها</span><span data-en>We add the flavor<br>your brand needs</span></h2>
-      <p><span data-ar>An ad taste that lasts forever. خلّينا نتكلم — أول استشارة مجانية.</span><span data-en>An ad taste that lasts forever. Let's talk — first consultation is free.</span></p>
-      <a href="#contact" class="btn mag"><span data-ar>احجز استشارتك المجانية</span><span data-en>Book your free consultation</span></a>
+      <p><span data-ar>An ad taste that lasts forever. خلّينا نبدأ بمحادثة واضحة عن هدفك.</span><span data-en>An ad taste that lasts forever. Let's start with a clear conversation about your objective.</span></p>
+      <a href="#contact" class="btn mag"><span data-ar>ابدأ المحادثة</span><span data-en>Start the conversation</span></a>
     </div>
   </div>
 </section>
@@ -1017,12 +1019,6 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
         <div class="ci"><div class="ic">⚲</div><div><div class="t"><span data-ar>العنوان</span><span data-en>Location</span></div><div class="v"><span data-ar>شارع 1 سرايات المعادي، فيلا 1، المعادي، القاهرة، مصر</span><span data-en>Street 01 Maadi Alsarayat, Villa 01, Maadi, Cairo, Egypt</span></div></div></div>
         <div class="ci"><div class="ic">🌐</div><div><div class="t"><span data-ar>الموقع</span><span data-en>Website</span></div><div class="v">www.flavorads.com</div></div></div>
         <div class="map"><iframe loading="lazy" title="Maadi map" src="https://maps.google.com/maps?q=Maadi%20Cairo%20Egypt&z=13&output=embed"></iframe></div>
-        <div style="margin-top:20px">
-          <div class="t" style="font-family:var(--font-head);font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px"><span data-ar>تابعنا</span><span data-en>Follow us</span></div>
-          <div class="socials">
-            <a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="X">X</a>
-          </div>
-        </div>
       </div>
       <form class="reveal" data-d="1" id="contactForm">
         <div class="field"><label><span data-ar>الاسم</span><span data-en>Name</span></label><input type="text" required id="cfName"></div>
@@ -1037,8 +1033,8 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
           </select>
         </div>
         <div class="field"><label><span data-ar>رسالتك</span><span data-en>Message</span></label><textarea required id="cfMsg"></textarea></div>
-        <button type="submit" class="btn mag"><span data-ar>ابعت الرسالة</span><span data-en>Send message</span></button>
-        <div class="form-note" id="formNote"><span data-ar>تمام! وصلتنا رسالتك وهنرد عليك قريب 🎉</span><span data-en>Got it! We'll get back to you soon 🎉</span></div>
+        <button type="submit" class="btn mag"><span data-ar>افتح مسودة الإيميل</span><span data-en>Open email draft</span></button>
+        <div class="form-note" id="formNote"><span data-ar>فتحنا تطبيق الإيميل. ابعت المسودة عشان يوصلنا طلبك.</span><span data-en>Your email app opened. Send the draft to complete your inquiry.</span></div>
       </form>
     </div>
   </div>
@@ -1049,13 +1045,13 @@ html[lang="ar"] .work-hint{font-family:var(--font-ar)}
   <div class="wrap">
     <div class="news reveal">
       <div>
-        <h4><span data-ar>اشترك في النشرة</span><span data-en>Join the newsletter</span></h4>
-        <p><span data-ar>نصايح وأفكار إعلانية في إيميلك كل شهر.</span><span data-en>Ad tips &amp; ideas in your inbox, monthly.</span></p>
-        <div id="newsNote"><span data-ar>تم الاشتراك! 🎉</span><span data-en>You're subscribed! 🎉</span></div>
+        <h4><span data-ar>اطلب تحديثات النشرة</span><span data-en>Request newsletter updates</span></h4>
+        <p><span data-ar>افتح مسودة إيميل لإرسال طلبك.</span><span data-en>Open an email draft to send your request.</span></p>
+        <div id="newsNote"><span data-ar>فتحنا تطبيق الإيميل. ابعت المسودة لإكمال الطلب.</span><span data-en>Your email app opened. Send the draft to complete the request.</span></div>
       </div>
       <form id="newsForm">
         <input type="email" required placeholder="example@email.com">
-        <button type="submit" class="btn mag"><span data-ar>اشترك</span><span data-en>Subscribe</span></button>
+        <button type="submit" class="btn mag"><span data-ar>افتح مسودة الإيميل</span><span data-en>Open email draft</span></button>
       </form>
     </div>
     <div class="foot-top">

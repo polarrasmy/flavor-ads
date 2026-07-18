@@ -45,6 +45,11 @@ banned = [
     "Brands that trust our flavor",
     "الحملة جابت ضعف المبيعات",
     "doubled sales in just 3 months",
+    "first consultation is free",
+    "أول استشارة مجانية",
+    "Got it! We'll get back to you soon",
+    "You're subscribed!",
+    'href="#"',
 ]
 found = [claim for claim in banned if claim in HTML]
 
