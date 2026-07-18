@@ -13,6 +13,8 @@ Published via GitHub Pages → https://polarrasmy.github.io/flavor-ads/
 ## Editing
 Open `index.html` and edit directly. Sections: Home, Work, Services, Packages, Insights, About, Team, Contact.
 
+Run the zero-dependency integrity gate with `python3 scripts/check_static.py`.
+
 ### Known TODOs
 - **Showreel video** — set `SHOWREEL_YT` (near the bottom of `index.html`) to the YouTube video ID. Empty = "Showreel coming soon".
 - **Social share image** — add an `og-image.png` (1200×630) to the repo root for link previews.
