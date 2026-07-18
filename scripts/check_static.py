@@ -79,6 +79,16 @@ def check() -> list[str]:
         errors.append("mailto forms must not erase visitor drafts")
     if "prefilled email draft" not in source or "مسودة إيميل مجهّزة" not in source:
         errors.append("forms must describe the mailto result accurately in both languages")
+    menu_contracts = (
+        'aria-controls="mobileMenu"',
+        "requestAnimationFrame(()=>mm.querySelector('.mlink').focus())",
+        "if(restoreFocus)requestAnimationFrame(()=>burgerBtn.focus())",
+        "if(mm.classList.contains('open'))closeMobileMenu(true)",
+        "syncMenuLabels()",
+    )
+    for contract in menu_contracts:
+        if contract not in source:
+            errors.append(f"mobile menu focus contract is missing: {contract}")
 
     scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", source, re.DOTALL | re.IGNORECASE)
     if not scripts:
